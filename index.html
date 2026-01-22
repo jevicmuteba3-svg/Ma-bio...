@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biographie - Jevic Muteba Bomboko</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --gray: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 40px 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            color: var(--primary);
+            background: linear-gradient(45deg, var(--light), #fff);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .profile-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info .title {
+            font-size: 1.3rem;
+            color: var(--light);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .contact-item i {
+            color: var(--secondary);
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: var(--secondary);
+        }
+        
+        .presentation {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .highlight {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .skill {
+            background-color: #e3f2fd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            border: 1px solid #bbdefb;
+        }
+        
+        .quote {
+            background-color: #f0f7ff;
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            color: #2c5282;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+        
+        .ambitions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .ambition {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            background-color: #f5f9ff;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .ambition h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            margin-top: 40px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="c:\Users\PC\Desktop\ma photo.jpg.jpg">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="c:\Users\PC\Desktop\ma photo.jpg (4).jpg">
+                    <h1>Jevic Muteba Bomboko</h1>
+                    <div class="title">Étudiant en ingénierie industrielle</div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>25 octobre 2004</span>
+                            </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0977568546</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>jevicmuteba3@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Q/ Kasapa, C/ Annexe, AV/ Des triples, Lubumbashi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="presentation-section">
+            <h2><i class="fas fa-user-circle"></i> Présentation</h2>
+            <div class="presentation">
+                <p>Salut et bienvenue sur ma biographie. Je suis <span class="highlight">Jevic Muteba</span>, un jeune passionné par la technologie et la construction, actuellement en formation pour devenir ingénieur industriel.</p>
+            </div>
+        </section>
+        <img src="c:\Users\PC\Desktop\ma photo.jpg.jpg" alt="ma photo">
+        <img src="c:\Users\PC\Desktop\ma photo.jpg (4).jpg" alt="ma photo">
+        <img src="c:\Users\PC\Desktop\ma photo.jpg (2).jpg" alt="ma photo">
+        <img src="c:c:\Users\PC\Desktop\ma photo.jpg (3).jpg" alt="ma photo">
+        
+        <section class="childhood-section">
+            <h2><i class="fas fa-child"></i> Enfance et valeurs</h2>
+            <div class="presentation">
+                <p>Mon enfance s'est déroulée dans un environnement simple où j'ai appris très tôt les valeurs fondamentales de la <span class="highlight">persévérance</span>, des obligations familiales et du respect d'autrui. J'ai développé une forte autonomie, apprenant à me débrouiller par moi-même et à ne pas dépendre des autres. Cette période a éveillé en moi une curiosité insatiable pour comprendre le fonctionnement des choses et acquérir de nouvelles connaissances.</p>
+            </div>
+        </section>
+        
+        <section class="education-section">
+            <h2><i class="fas fa-graduation-cap"></i> Formation académique</h2>
+            <div class="presentation">
+                <p>Je suis actuellement étudiant à <span class="highlight">l'Université de Lubumbashi</span>, plus précisément à l'École Supérieure des Ingénieurs Industriels (ESI). Cette formation d'excellence me permet d'acquérir des compétences techniques solides en ingénierie tout en développant ma pensée analytique et ma capacité à résoudre des problèmes complexes.</p>
+            </div>
+        </section>
+        
+        <section class="passions-section">
+            <h2><i class="fas fa-heart"></i> Passions et centres d'intérêt</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <h3><i class="fas fa-code"></i> Technologie et développement web</h3>
+                    <p>Je me forme activement à la création de sites internet en utilisant HTML et CSS. Cette biographie représente d'ailleurs une étape concrète de mon apprentissage dans ce domaine.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-building"></i> Ingénierie de structure</h3>
+                    <p>Je suis passionné par le développement de la construction et aspire à devenir un grand ingénieur de structure capable de concevoir et réaliser des projets architecturaux innovants et durables.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-drafting-compass"></i> Architecture et design</h3>
+                    <p>J'aime créer des projets architecturaux, partager des connaissances sur les structures et travailler en équipe, ce qui me permet de développer continuellement mes compétences.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="skills-section">
+            <h2><i class="fas fa-cogs"></i> Compétences et connaissances</h2>
+            <div class="skills-container">
+                <div class="skill">Développement web (HTML, CSS)</div>
+                <div class="skill">Informatique appliquée à la construction</div>
+                <div class="skill">Création de plans et design 3D</div>
+                <div class="skill">Conception de structures architecturales</div>
+                <div class="skill">Travail d'équipe et gestion de projet</div>
+                <div class="skill">Persévérance et autonomie</div>
+            </div>
+        </section>
+        
+        <section class="projects-section">
+            <h2><i class="fas fa-bullseye"></i> Projets et ambitions</h2>
+            <div class="ambitions">
+                <div class="ambition">
+                    <h3>À court terme</h3>
+                    <p>Perfectionner mes compétences en développement web pour créer des sites professionnels et efficaces.</p>
+                </div>
+                <div class="ambition">
+                    <h3>À long terme</h3>
+                    <p>Devenir un ingénieur de structure reconnu, capable de contribuer au développement de constructions innovantes et durables en République Démocratique du Congo et au-delà.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="vision-section">
+            <h2><i class="fas fa-eye"></i> Vision personnelle</h2>
+            <div class="presentation">
+                <p>Je crois fermement que la combinaison des compétences techniques en ingénierie et des connaissances en technologie numérique représente l'avenir de la construction moderne. Mon ambition est de me positionner à cette intersection pour apporter des solutions innovantes aux défis du développement infrastructurel.</p>
+            </div>
+        </section>
+        
+        <div class="quote">
+            <i class="fas fa-quote-left"></i>
+            "La persévérance n'est pas une longue course ; c'est beaucoup de petites courses à la suite."
+            <br><br>
+            Cette citation résume bien ma philosophie d'apprentissage et de développement personnel.
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <h2><i class="fas fa-network-wired"></i> Contact et réseaux</h2>
+            <p>Je reste toujours ouvert aux opportunités d'apprentissage, de collaboration et d'échange de connaissances dans les domaines de l'ingénierie, de la construction et de la technologie.</p>
+            
+            <div class="social-links">
+                <a href="mailto:jevicmuteba3@gmail.com" title="Envoyer un email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="tel:0977568546" title="Téléphoner">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="#" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Jevic Muteba Bomboko. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation simple au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+            
+            // Animation pour la citation
+            const quote = document.querySelector('.quote');
+            quote.style.opacity = '0';
+            quote.style.transform = 'translateX(-20px)';
+            quote.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                quote.style.opacity = '1';
+                quote.style.transform = 'translateX(0)';
+            }, 800);
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau - 16 lignes × 6 colonnes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e8f4fc;
+            transition: background-color 0.2s;
+        }
+        
+        .num-col {
+            width: 60px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .name-col {
+            min-width: 180px;
+        }
+        
+        .phone-col {
+            min-width: 140px;
+        }
+        
+        .school-col {
+            min-width: 200px;
+        }
+        
+        .faculty-col {
+            min-width: 150px;
+        }
+        
+        .address-col {
+            min-width: 250px;
+        }
+        
+        .footer-note {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.9em;
+            }
+            
+            .table-container {
+                border-radius: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Registre d'étudiants</h1>
+    <p class="description">Tableau avec 16 lignes et 6 colonnes contenant des informations sur les étudiants</p>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="num-col">N°</th>
+                    <th class="name-col">Nom & Prénom</th>
+                    <th class="phone-col">Numéro</th>
+                    <th class="school-col">École & Université</th>
+                    <th class="faculty-col">Faculté</th>
+                    <th class="address-col">Adresse</th>
+                    <th class="G-mail">G-mail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Ligne 1 -->
+                <tr>
+                    <td class="num-col">01</td>
+                    <td class="name-col">MUTEBA JEVIC</td>
+                    <td class="phone-col">0977568546</td>
+                    <td class="school-col">Université de Lubumbashi</td>
+                    <td class="faculty-col">PRE-ESI B</td>
+                    <td class="address-col">Q/ KASPA, C/ ANNEXE, AV/ des triples</td>
+                    <td class="address-col">jevicmuteba3@gmail.com</td>
+                </tr>
+                </tr>
+                
+                <!-- Ligne 2 -->
+                <tr>
+                    <td class="num-col">02</td>
+                    <td class="name-col">KAYOYA RAYAN</td>
+                    <td class="phone-col"></td>
+                    <td class="school-col">Université de Lubumbashi</td>
+                    <td class="faculty-col">PRE-ESI B</td>
+                    <td class="address-col">Q/ KASPA, C/ ANNEXE, AV/ chakaz</td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 3 -->
+                <tr>
+                    <td class="num-col">03</td>
+                    <td class="name-col">PANGU JENOVIC</td>
+                    <td class="phone-col"></td>
+                    <td class="school-col">Université de Lubumbashi</td>
+                    <td class="faculty-col">PRE-ESI B</td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 4 -->
+                <tr>
+                    <td class="num-col">04</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 5 -->
+                <tr>
+                    <td class="num-col">05</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 6 -->
+                <tr>
+                    <td class="num-col">06</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 7 -->
+                <tr>
+                    <td class="num-col">07</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 8 -->
+                <tr>
+                    <td class="num-col">08</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 9 -->
+                <tr>
+                    <td class="num-col">09</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 10 -->
+                <tr>
+                    <td class="num-col">10</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 11 -->
+                <tr>
+                    <td class="num-col">11</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 12 -->
+                <tr>
+                    <td class="num-col">12</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 13 -->
+                <tr>
+                    <td class="num-col">13</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 14 -->
+                <tr>
+                    <td class="num-col">14</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 15 -->
+                <tr>
+                    <td class="num-col">15</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+                
+                <!-- Ligne 16 -->
+                <tr>
+                    <td class="num-col">16</td>
+                    <td class="name-col"></td>
+                    <td class="phone-col"></td>
+                    <td class="school-col"></td>
+                    <td class="faculty-col"></td>
+                    <td class="address-col"></td>
+                    <td class="G-mail-col"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <p class="footer-note">Tableau avec 16 lignes et 6 colonnes - Données fictives à titre d'exemple</p>
+</body>
+</html>
